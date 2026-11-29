@@ -38,8 +38,7 @@ PRODUCT_MAKEFILES += \
     $(LOCAL_DIR)/spes/aospa_spes.mk \
     $(LOCAL_DIR)/sunny/aospa_sunny.mk \
     $(LOCAL_DIR)/surya/aospa_surya.mk \
-    $(LOCAL_DIR)/tundra/aospa_tundra.mk \
-    $(LOCAL_DIR)/cf_x86_64_phone/aospa_cf_x86_64_phone.mk
+    $(LOCAL_DIR)/tundra/aospa_tundra.mk
 
 # Lunch targets
 COMMON_LUNCH_CHOICES += \
@@ -76,5 +75,4 @@ COMMON_LUNCH_CHOICES += \
     aospa_spes-userdebug \
     aospa_sunny-userdebug \
     aospa_surya-userdebug \
-    aospa_tundra-userdebug \
-    aospa_cf_x86_64_phone-userdebug
+    aospa_tundra-userdebug
