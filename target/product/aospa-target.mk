@@ -210,8 +210,12 @@ endif
 endif
 
 PRODUCT_PRODUCT_PROPERTIES += \
-    remote_provisioning.enable_rkpd=true \
+    remote_provisioning.enable_rkpd=true
+# Cuttlefish (framework test) sets its own preprod RKP host.
+ifneq ($(TARGET_BOARD_PLATFORM),vsoc_x86_64)
+PRODUCT_PRODUCT_PROPERTIES += \
     remote_provisioning.hostname=remoteprovisioning.googleapis.com
+endif
 
 # HIDL
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
