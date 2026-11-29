@@ -191,7 +191,12 @@ endif
 ifneq ($(TARGET_DISABLES_GMS), true)
 $(warning Building With GMS)
 $(call inherit-product, vendor/gms/products/gms.mk)
+ifeq ($(TARGET_GMS_MINIMAL), true)
+$(warning Building With minimal GMS)
+$(call inherit-product, vendor/aospa/target/product/gms_minimal.mk)
+else
 $(call inherit-product, vendor/gms/common/common-vendor.mk)
+endif
 $(call inherit-product, vendor/google/pixel/config.mk)
 ifneq ($(TARGET_EXCLUDE_GMODULES), true)
 $(call inherit-product-if-exists, vendor/google/modules/build/mainline_modules.mk)
