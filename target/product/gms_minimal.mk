@@ -9,6 +9,10 @@
 # Package names and copy files follow vendor/gms common-vendor.mk (247b945); re-sync this
 # list when vendor/gms is updated.
 
+# The GMS prebuilts are declared in this Soong namespace; without it none of them exist.
+PRODUCT_SOONG_NAMESPACES += \
+    vendor/gms/common
+
 PRODUCT_COPY_FILES += \
     vendor/gms/common/proprietary/product/app/TrichromeLibrary/TrichromeLibrary.apk.gz:$(TARGET_COPY_OUT_PRODUCT)/app/TrichromeLibrary/TrichromeLibrary.apk.gz \
     vendor/gms/common/proprietary/product/app/WebViewGoogle/WebViewGoogle.apk.gz:$(TARGET_COPY_OUT_PRODUCT)/app/WebViewGoogle/WebViewGoogle.apk.gz \
