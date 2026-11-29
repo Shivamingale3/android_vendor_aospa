@@ -16,6 +16,11 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/non_ab_device.mk)
 # Inherit from the device configuration.
 $(call inherit-product, device/xiaomi/miatoll/device.mk)
 
+# GMS builds: only Play Store, Play services and what the system needs (no Google/Pixel apps),
+# and the PenguinOS keyboard instead of Gboard. Read by aospa-target.mk, so set before it.
+TARGET_GMS_MINIMAL := true
+TARGET_USES_PENGUIN_LATINIME := true
+
 # Inherit from the PenguinOS/AOSPA configuration.
 $(call inherit-product, vendor/aospa/target/product/aospa-target.mk)
 
