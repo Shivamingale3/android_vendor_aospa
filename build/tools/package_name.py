@@ -18,6 +18,7 @@ ro.build.date.utc in UTC, so the name stays the same however late the package is
 
 import argparse
 import datetime
+import os
 import sys
 import zipfile
 
@@ -25,8 +26,36 @@ BUILD_PROPS = ("SYSTEM/build.prop", "SYSTEM/system/build.prop")
 GMS_MARKERS = ("/priv-app/Phonesky/", "/priv-app/PrebuiltGmsCore")
 
 
+class TargetFilesDir:
+    """The unpacked target-files folder, all that a plain (unsigned) OTA build leaves."""
+
+    def __init__(self, path):
+        self.path = path
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def namelist(self):
+        return [os.path.relpath(os.path.join(root, f), self.path)
+                for root, _, files in os.walk(self.path) for f in files]
+
+    def read(self, name):
+        with open(os.path.join(self.path, name), "rb") as f:
+            return f.read()
+
+
+def open_target_files(path):
+    folder = path.removesuffix(".zip")
+    if not os.path.exists(path) and os.path.isdir(folder):
+        return TargetFilesDir(folder)
+    return zipfile.ZipFile(path)
+
+
 def read_props(target_files):
-    with zipfile.ZipFile(target_files) as zf:
+    with open_target_files(target_files) as zf:
         names = zf.namelist()
         for name in BUILD_PROPS:
             if name in names:
